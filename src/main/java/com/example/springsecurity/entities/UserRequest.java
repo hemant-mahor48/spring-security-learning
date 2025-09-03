@@ -3,6 +3,8 @@ package com.example.springsecurity.entities;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.Set;
+
 public record UserRequest(
         Long id,
 
@@ -16,7 +18,7 @@ public record UserRequest(
         String email,
 
         @NotNull(message = "At least provide a role")
-        String role,
+        Set<Roles> role,
 
         @NotNull(message = "Provide that user is enabled or not")
         Boolean enabled
