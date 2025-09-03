@@ -9,7 +9,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Data
@@ -31,13 +33,20 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String email;
 
-    @Column(nullable = false)
-    private String role;
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    Set<Roles> role = new HashSet<>();
 
     @Column(nullable = false)
     private boolean enabled = true;
 
-    public User(String username, String password, String email, String role) {
+    @Column
+    private String providerId;
+
+    @Enumerated(EnumType.STRING)
+    private AuthProviderType providerType;
+
+    public User(String username, String password, String email, Set<Roles> role) {
         this.username = username;
         this.password = password;
         this.email = email;

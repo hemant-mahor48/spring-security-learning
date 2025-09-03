@@ -35,12 +35,6 @@ public class UserController {
                   .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/role/{role}")
-    public ResponseEntity<List<User>> getUsersByRole(@PathVariable String role) {
-        List<User> users = userService.getUsersByRole(role);
-        return ResponseEntity.ok(users);
-    }
-
     @GetMapping("/active")
     public ResponseEntity<List<User>> getActiveUsers() {
         List<User> users = userService.getActiveUsers();

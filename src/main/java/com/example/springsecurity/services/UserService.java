@@ -1,11 +1,13 @@
 package com.example.springsecurity.services;
 
+import com.example.springsecurity.entities.Roles;
 import com.example.springsecurity.entities.User;
 import com.example.springsecurity.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class UserService {
@@ -45,7 +47,7 @@ public class UserService {
             throw new RuntimeException("Email already exists: " + email);
         }
 
-        User user = new User(username, password, email, role);
+        User user = new User(username, password, email, Set.of(Roles.USER));
         return userRepository.save(user);
     }
 
