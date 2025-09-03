@@ -17,16 +17,13 @@ public class UserMapper {
 
     private final PasswordEncoder passwordEncoder;
 
-    Set<Roles> roles = new HashSet<>();
-
     public User toUser(@Valid UserRequest userRequest) {
-        roles.add(userRequest.role().equals("user") ? Roles.USER : Roles.ADMIN );
         return User.builder()
                 .id(userRequest.id())
                 .username(userRequest.username())
                 .password(passwordEncoder.encode(userRequest.password()))
                 .email(userRequest.email())
-                .role(roles)
+                .role(userRequest.role())
                 .enabled(userRequest.enabled())
                 .build();
     }

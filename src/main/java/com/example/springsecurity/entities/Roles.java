@@ -4,5 +4,6 @@ import lombok.Data;
 
 public enum Roles {
     ADMIN,
-    USER
+    USER,
+    MANAGER
 }
